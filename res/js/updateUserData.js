@@ -4,9 +4,12 @@ const umamiInput = document.getElementById('umami_consent')
 const notifsContainer = document.getElementById('notifs')
 
 function remove_notif(main) {
+    main.style.opacity = 0
     main.style.height = 0
     main.addEventListener('transitionend', () => {
-        main.remove()
+        if (e.propertyName === 'height') {
+            main.remove()
+        }
     })
 }
 

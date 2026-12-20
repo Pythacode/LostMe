@@ -169,7 +169,8 @@ hr {
     border-radius: 5px;
     overflow: hidden;
     display: flex;
-    transition: height .5s ease-in-out;
+    opacity: 1;
+    transition: height .5s ease-in-out .3s, opacity .3s ease-in-out;
     position: relative;
 
     & div.border{
