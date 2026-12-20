@@ -54,7 +54,7 @@ if (isset($_SESSION['id'])) {
                     
                     Méthode : <?= $_SESSION['method'] ?>
                     <span>
-                        <input type="checkbox" name="umami_consent" id="umami_consent" <?= $_SESSION['umami_consent'] ? "checked" : "" ?>><label for="umami"> J'accepte que les statistiques d'utilisations soit lié à mon compte</label>
+                        <input type="checkbox" name="umami_consent" id="umami_consent" <?= $_SESSION['umami_consent'] ? "checked" : "" ?>><label for="umami_consent"> J'accepte que les statistiques d'utilisations soit lié à mon compte</label>
                     </span>
                     <h2>RGPD</h2>
                     <span class="undev">
