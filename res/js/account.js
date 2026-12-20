@@ -5,6 +5,9 @@ const sectionInfo = document.getElementById('personal-info')
 const sectionSecurity = document.getElementById('security')
 const sectionAPI = document.getElementById('api')
 
+const phoneNav = document.getElementById('phoneNav')
+const logoutLink = document.getElementById('logout')
+
 let content = window.document.baseURI.split('#').at(-1)
 
 function setContent(id) {
@@ -15,6 +18,7 @@ function setContent(id) {
             e.style.display = 'flex'
             section.setAttribute('style', `--active-id: ${i};`)
             window.location.hash = e.id;
+            phoneNav.value = id
             found = true
         }
         else {
@@ -26,6 +30,7 @@ function setContent(id) {
         sectionInfo.style.display = 'flex'
         section.setAttribute('style', `--active-id: 0;`)
         window.location.hash = 'personal-info';
+        phoneNav.value = 'personal-info'
     }
 }
 
@@ -36,3 +41,12 @@ document.querySelectorAll('li[tabindex]').forEach(el => {
     if (e.key === 'Enter') el.click();
   });
 });
+
+phoneNav.addEventListener('change', (e) => {
+    const value = phoneNav.value
+    if (value == "logout") {
+        logoutLink.click()
+    } else {
+        setContent(value)
+    } 
+})

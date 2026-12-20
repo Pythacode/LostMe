@@ -65,6 +65,7 @@ body {
         flex-direction: column;
         transition-duration: .5s;
         padding-top: 50px;
+        z-index: 99;
 
         & a.nav {
             width: 100%;

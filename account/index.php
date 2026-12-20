@@ -38,10 +38,23 @@ if (isset($_SESSION['id'])) {
                 </ul>
                 <div class="sep"></div>
                 <ul>
-                    <a href="/logout/"><li tabindex="0">Me deconnecter</li></a>
+                    <a href="/logout/" id="logout"><li tabindex="0">Me deconnecter</li></a>
                 </ul>
             </div>
             <div id="content">
+                <select id="phoneNav">
+                    <option value="personal-info">Mes informations personelles</option>
+                    <option value="security">Sécurité</option>
+                    <option value="api">Clé API</option>
+                    <?php if ($_SESSION['is_admin']) {
+                        ?>
+                        <option value="migrations">Migrations</option>
+                        <?php
+                    }
+                    ?>
+                    <option disabled>──────────────</option>
+                    <option value="logout">Me deconnecter</option>
+                </select>
                 <div id="personal-info" style="display:none;">
                     <h2>Mes informations personelles</h2>
                     Nom d'utilisateur :
@@ -63,11 +76,11 @@ if (isset($_SESSION['id'])) {
                     </span>
                 </div>
                 <div id="security" style="display:none;">
-                    <h1>Sécurité</h1>
+                    <h2>Sécurité</h2>
                     <p>Un jour tu pourras peut être changer ton mot de passe ici... M'enfin comme tous le monde utilise discord c'est pas ma priorité</p>
                 </div>
                 <div id="api" style="display:none;">
-                    <h1>Clé API</h1>
+                    <h2>Clé API</h2>
                     Cette clé d'api te permet d'envoyer des message au autres looser.
                     <br>
                     Tu ne pourras pas la revoir après l'avoir généré, alors enregistre la bien ou tu devras la regenerer.
@@ -83,6 +96,7 @@ if (isset($_SESSION['id'])) {
                 <?php if ($_SESSION['is_admin']) {
                     ?>
                     <div id="migrations">
+                        <h2>Migrations</h2>
                         <input type="button" value="Lancer les migrations" id="migrations-button" onclick="migrate()">
                         <code id="code-migrations"></code>
                     </div>
