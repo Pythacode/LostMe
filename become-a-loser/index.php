@@ -1,5 +1,7 @@
 <?php
 
+require_once $_SERVER['DOCUMENT_ROOT'] . '/config.php';
+
 function fatal_error($message) {
     $link = '/become-a-loser/';
     $button = 'Revenir à la page d\'inscription';
@@ -32,7 +34,6 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/config.php';
 
     // Récupérer le nom d'utilisateur depuis le formulaire
     $username = $_POST['username'];
