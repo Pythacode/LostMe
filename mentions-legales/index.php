@@ -1,3 +1,4 @@
+<?php include $_SERVER['DOCUMENT_ROOT'] . "/config.php"; ?>
 <!DOCTYPE html>
 <html lang="fr-FR">
 
