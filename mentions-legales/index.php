@@ -13,7 +13,7 @@
         <main>
             <article>
                 <h1>Mentions légales — Lostme</h1>
-                <p><em>Dernière mise à jour : 25/06/2026</em></p>
+                <p><em>Dernière mise à jour : 19/12/2026</em></p>
 
                 <section>
                     <h2>Éditeur du site</h2>
