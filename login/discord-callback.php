@@ -1,11 +1,10 @@
 <?php
-session_start();
+
+require_once $_SERVER['DOCUMENT_ROOT'] . '/config.php';
 
 if (!isset($_SESSION['discord_state']) || !isset($_GET['state']) || $_GET['state'] !== $_SESSION['discord_state']) {
     die("Erreur : State invalide (CSRF). <a href='/'>Retour à l'accueil</a>");
 }
-
-require_once $_SERVER['DOCUMENT_ROOT'] . '/config.php';
 
 // Vérification
 if (!isset($_GET["code"])) {
