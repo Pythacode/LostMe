@@ -189,7 +189,7 @@ function apiAuth() {
             return $user;
         }
     } else {
-        return ['id' => 'app']
+        return ['id' => 'app'];
     }
 }
 
