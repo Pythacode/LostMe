@@ -7,13 +7,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $user = apiAuth();
     
     $input = json_decode(file_get_contents('php://input'), true);
-    $msg = $input['$msg'] ?? '';
+    $name = $input['name'] ?? 'Quelqu\'un';
     $looser = $input['looser'] ?? '';
 
-    if (!isset($msg)) {
-        json(400, ['error' => 'Body JSON invalide ou manquant']);
-        exit;
-    }
 
     $user_id = $user['id'];
 
@@ -32,14 +28,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     $stmt = $conn->prepare("INSERT INTO api_requests (`user_id`, `loser`, `message`) VALUES (?, ?, ?)");
-    $stmt->bind_param("iss", $user_id, $looser, $msg);
+    $stmt->bind_param("iss", $user_id, $looser, $name);
 
     $stmt->execute();
     $stmt->close();
 
     send_messages(
         $looser ?? '',
-        $msg . ' a decider de vous faire perdre'
+        $name . ' a decider de vous faire perdre'
     );
 
     json(200, ['response' => "Messages send !"]);
