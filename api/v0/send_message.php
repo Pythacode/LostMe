@@ -4,7 +4,7 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/config.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    apiAuth();
+    $user = apiAuth();
     
     $input = json_decode(file_get_contents('php://input'), true);
     $msg = $input['$msg'] ?? '';
@@ -17,15 +17,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $user_id = $user['id'];
 
-    $stmt = $conn->prepare("SELECT COUNT(*) FROM api_requests WHERE user_id = ? AND date >= NOW() - INTERVAL 24 HOUR");
-    $stmt->bind_param("i", $user_id);
-    $stmt->execute();
-    $stmt->execute();
-    $count = $stmt->get_result()->fetch_row()[0];
-    $stmt->close();
+    if ($user_id != 'app') {
 
-    if ($count >= 100) {
-        json(429, ['error' => 'Limite de requêtes atteinte. (10/24h glissante)']);
+        $stmt = $conn->prepare("SELECT COUNT(*) FROM api_requests WHERE user_id = ? AND date >= NOW() - INTERVAL 24 HOUR");
+        $stmt->bind_param("i", $user_id);
+        $stmt->execute();
+        $stmt->execute();
+        $count = $stmt->get_result()->fetch_row()[0];
+        $stmt->close();
+
+        if ($count >= 100) {
+            json(429, ['error' => 'Limite de requêtes atteinte. (10/24h glissante)']);
+        }
     }
 
     $stmt = $conn->prepare("INSERT INTO api_requests (`user_id`, `loser`, `message`) VALUES (?, ?, ?)");

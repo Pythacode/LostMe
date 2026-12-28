@@ -185,7 +185,11 @@ function apiAuth() {
         if (!$user) {
             json(401, ['error' => 'Clé API invalide ou manquante']);
             exit;
+        } else {
+            return $user
         }
+    } else {
+        return ['id' => 'app']
     }
 }
 
