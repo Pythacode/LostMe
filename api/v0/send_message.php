@@ -3,26 +3,12 @@
 require_once $_SERVER['DOCUMENT_ROOT'] . '/config.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $headers     = getallheaders();
-    $auth        = $headers['Authorization'] ?? '';
-    $providedKey = str_starts_with($auth, 'Bearer ') ? substr($auth, 7) : null;
 
-    $hash = hash('sha256', $providedKey);    
-
-    $stmt = $conn->prepare("SELECT id, username FROM users WHERE api_key = ? LIMIT 1");
-    $stmt->bind_param("s", $hash);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $user = $result->fetch_assoc();
-    $stmt->close();
-
-    if (!$user) {
-        json(401, ['error' => 'Clé API invalide ou manquante']);
-        exit;
-    }
+    apiAuth()
     
-    $msg = $_GET['msg'] ?? '';
-    $looser = $_GET['looser'] ?? '';
+    $input = json_decode(file_get_contents('php://input'), true);
+    $msg = $input['$msg'] ?? '';
+    $looser = $input['looser'] ?? '';
 
     if (!isset($msg)) {
         json(400, ['error' => 'Body JSON invalide ou manquant']);
@@ -50,8 +36,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     send_messages(
         $looser ?? '',
-        $msg . '\nCe message perdant vous à été envoyée par ' . $user['username'] 
+        $msg . ' a decider de vous faire perdre'
     );
+
     json(200, ['response' => "Messages send !"]);
 }
 
