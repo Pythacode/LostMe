@@ -32,6 +32,7 @@ if (isset($_SESSION['id'])) {
                     <?php if ($_SESSION['is_admin']) {
                         ?>
                        <li onclick="setContent('migrations')" tabindex="0">Migrations</li>
+                       <li onclick="setContent('send-message')" tabindex="0">Envoyer un message</li>
                         <?php
                     }
                     ?>
@@ -49,6 +50,7 @@ if (isset($_SESSION['id'])) {
                     <?php if ($_SESSION['is_admin']) {
                         ?>
                         <option value="migrations">Migrations</option>
+                        <option value="send-message">Envoyer un message</option>
                         <?php
                     }
                     ?>
@@ -99,6 +101,13 @@ if (isset($_SESSION['id'])) {
                         <h2>Migrations</h2>
                         <input type="button" value="Lancer les migrations" id="migrations-button" onclick="migrate()">
                         <code id="code-migrations"></code>
+                    </div>
+                    <div id="send-message">
+                        <h2>Envoyer un message</h2>
+                        <form action="/account/send-message.php" method="post">
+                            <textarea name="message" id=""></textarea>
+                            <input type="submit" value="Envoyer">
+                        </form>
                     </div>
                     <?php
                 }

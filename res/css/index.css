@@ -46,12 +46,22 @@ input {
 
 a.button,
 input,
-select {
+select,
+textarea {
     background-color: inherit;
     color: inherit;
     border: 0;
     border-bottom: 2px solid white;
     font-family: inherit;
+}
+
+textarea {
+    background-color: var(--background-color-secondary);
+    padding: 5px;
+
+    &:focus {
+        outline: none;
+    }
 }
 
 a.button:hover,
