@@ -1,8 +1,8 @@
 const nav = document.querySelector('nav')
 const path = window.location.pathname;
 
-const links = ["/", "/become-a-loser/", "/account/", "/mentions-legales/"];
-const tag = ["Accueil", "Become a loser", "Mon compte", "Mentions légales"]
+const links = ["/", "/become-a-loser/", "/account/", "/android-app/", "/mentions-legales/"];
+const tag = ["Accueil", "Become a loser", "Mon compte", "Application android", "Mentions légales"]
 
 links.forEach((url, index) => {
   link = document.createElement('a')
