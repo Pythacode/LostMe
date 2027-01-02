@@ -149,7 +149,7 @@ function json(int $code, array $data): void {
 // Umami analyse
 
 function get_umami_integrate_code() {
-    if (isset($_SESSION['id']) && $_SESSION['umami_consent'] && false) { // Je ne veut pas activer le tracking de suite
+    if (isset($_SESSION['id']) && $_SESSION['umami_consent']) { 
         return '
             <script defer src="https://statistiques.nathanaelle.org/recorder.js" data-website-id="26a9472b-9f1b-48a8-bd07-f5fd798e4da2" data-domains="lostme.nathanaelle.org"></script>
             <script defer src="https://statistiques.nathanaelle.org/script.js" data-website-id="26a9472b-9f1b-48a8-bd07-f5fd798e4da2" data-domains="lostme.nathanaelle.org" data-distinct-id="' . $_SESSION['id'] . '"></script>
